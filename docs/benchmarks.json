@@ -1,0 +1,53 @@
+{
+  "memories": 120,
+  "queries": 60,
+  "corpus_tokens": 2521,
+  "rows": [
+    {
+      "strategy": "context-stuffing baseline",
+      "k": null,
+      "avg_tokens": 2531.5,
+      "median_tokens": 2531.0,
+      "recall": 1.0,
+      "precision": 0.0097,
+      "avg_latency_ms": 0.0,
+      "p95_latency_ms": 0.0,
+      "est_cost_per_1k_queries_usd": 7.5946
+    },
+    {
+      "strategy": "engineered retrieval",
+      "k": 3,
+      "avg_tokens": 75.1,
+      "median_tokens": 73.5,
+      "recall": 0.9667,
+      "precision": 0.3722,
+      "avg_latency_ms": 0.282,
+      "p95_latency_ms": 0.384,
+      "est_cost_per_1k_queries_usd": 0.2253
+    },
+    {
+      "strategy": "engineered retrieval",
+      "k": 5,
+      "avg_tokens": 113.3,
+      "median_tokens": 114.0,
+      "recall": 0.9833,
+      "precision": 0.2458,
+      "avg_latency_ms": 0.272,
+      "p95_latency_ms": 0.395,
+      "est_cost_per_1k_queries_usd": 0.3399
+    },
+    {
+      "strategy": "engineered retrieval",
+      "k": 8,
+      "avg_tokens": 162.8,
+      "median_tokens": 171.0,
+      "recall": 0.9917,
+      "precision": 0.1808,
+      "avg_latency_ms": 0.27,
+      "p95_latency_ms": 0.386,
+      "est_cost_per_1k_queries_usd": 0.4884
+    }
+  ],
+  "token_reduction_pct_at_k5": 95.5,
+  "method_note": "Same token counter (chars/4 approximation) on both strategies. Baseline recall is 1.0 by construction; its precision is needed/corpus. Retrieval measured on the in-process TF-IDF backend; identical harness runs against Meko once a datapack is seeded. Cost column assumes $0.003/1K input tokens, illustrative only."
+}
